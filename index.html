@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rooftop Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;600&display=swap">
+<style>
+  /* Layout: one 16:9 game frame on a near-black ground, a slim control row beneath. */
+  :root { color-scheme: dark; --bg: #04050f; --fg: #dff6ff; --muted: #8a93c4; --line: #232652; --cyan: #19e6ff; --magenta: #ff2fb3; --body: Rajdhani, system-ui, sans-serif; }
+  html, body { background: var(--bg); }
+  body { color: var(--fg); font-family: var(--body); font-size: 16px; padding-block: 20px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  #frame { position: relative; background: #000; aspect-ratio: 16 / 9; width: 100%; max-width: 100%; border: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+  #frame:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; aspect-ratio: auto; }
+  #stage { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  button { font: 600 15px var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); background: transparent; border: 1px solid var(--cyan); padding: 8px 16px; cursor: pointer; min-width: 84px; }
+  button:hover { background: rgba(25, 230, 255, 0.14); }
+  button:focus-visible { outline: 2px solid var(--magenta); outline-offset: 2px; }
+  .note { margin: 0; color: var(--muted); font-size: 15px; max-width: 80ch; }
+</style>
+<div class="wrap">
+  <div id="frame"><canvas id="stage" aria-label="Rooftop Run, a side-scrolling neon city runner game"></canvas></div>
+  <div class="bar">
+    <button id="pause" type="button">Pause</button>
+    <button id="mute" type="button">Sound on</button>
+    <button id="fs" type="button">Fullscreen</button>
+  </div>
+  <p class="note">Space, W or Up Arrow to jump, and again in the air for a double jump. Hold to jump higher. P pauses, M mutes. On a phone, tap the game to jump.</p>
+</div>
+<script src="build.js"></script>
+<script src="logic.js"></script>
+<script src="draw.js"></script>
+
+</body></html>
